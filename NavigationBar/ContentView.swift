@@ -9,13 +9,41 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            VStack(spacing: 20) {
+                Text("Hello world")
+                    .font(.largeTitle)
+                    .fontWeight(.semibold)
+            }
+            .navigationTitle("Its my App")
+            .toolbarBackground(.purple, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        SettingsView()
+                    } label: {
+                        Label("Settings", systemImage: "gearshape")
+                            .labelStyle(.iconOnly)
+                            .foregroundColor(.white)
+                    }
+                }
+            }
         }
-        .padding()
+    }
+}
+
+struct SettingsView: View {
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Settings")
+                .font(.title)
+                .padding()
+            
+            Text("Navigation bar is hidden")
+                .foregroundStyle(.secondary)
+        }
+        .toolbar(.hidden, for: .navigationBar)
     }
 }
 
